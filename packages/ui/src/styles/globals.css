@@ -1,0 +1,746 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* Grid System Breakpoints */
+    --breakpoint-xs: 375px; /* Mobile Small */
+    --breakpoint-sm: 360px; /* Mobile Small Alternative */
+    --breakpoint-md: 1024px; /* Tablet Medium */
+    --breakpoint-lg: 1440px; /* Desktop Large */
+
+    /* Container Max Widths */
+    --container-xs: 375px;
+    --container-sm: 360px;
+    --container-md: 1024px;
+    --container-lg: 1440px;
+
+    /* Grid Gaps */
+    --grid-gap-sm: 0.5rem; /* 8px */
+    --grid-gap-md: 1rem; /* 16px */
+    --grid-gap-lg: 1.5rem; /* 24px */
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-jakarta: var(--font-jakarta);
+
+    /* margin */
+    --m-3: 3px;
+
+    /* padding */
+    --p-7_5: 7.5px;
+    --p-5: 5px;
+    --p-9: 9px;
+    --p-10: 10px;
+    --p-15: 15px;
+    --p-22: 22px;
+    --p-26: 26px;
+    --p-34: 34px;
+    --p-60: 60px;
+    --p-65: 65px;
+    --p-93: 93px;
+    --p-348: 348px;
+
+    /* width */
+    --w-2_3: 0.5625rem; /* 9px */
+    --w-31p: 31.33%;
+    --w-47p: 47%;
+    --w-3_2: 0.833125rem; /* 13.33px  */
+    --w-3_5: 0.9375rem; /* 15px  */
+    --w-4_3: 1.042rem; /* 16.67px */
+    --w-4_5: 1.09375rem; /* 17.5px */
+    --w-4_6: 1.125rem; /*18px */
+    --w-6_1: 1.53125rem; /* 24.5px */
+    --w-21: 5.5625rem; /* 89px */
+    --w-45_1: 11.3568rem; /* 181.709px */
+    --w-55: 13.625rem; /* 218px */
+
+    /* height */
+    --h-7_25: 1.8125rem; /* 29px */
+    --h-7_35: 1.9375rem; /* 31px */
+    --h-2_5: 0.65625rem; /* 10.5px */
+    --h-3_2: 0.833125rem; /* 13.33px  */
+    --h-3_5: 0.9375rem; /* 15px */
+    --h-4_3: 1.042rem; /* 16.67px */
+    --h-4_5: 1.09375rem; /* 17.5px */
+    --h-5_1: 1.3125rem; /* 21px */
+    --h-6_1: 1.53125rem; /* 24.5px */
+    --h-8_2: 2.125rem; /* 34px */
+    --h-17: 4.25rem; /* 68px */
+    --h-45_1: 11.3568rem; /* 181.709px */
+    --h-1_5: 0.3125rem; /* 5px */
+
+    /* Heading Styles */
+    --h1-font-size: 2rem; /* 32px */
+    --h1-font-weight: 600; /* Semibold */
+    --h1-line-height: 3rem; /* 48px */
+
+    --h2-font-size: 1.75rem; /* 28px */
+    --h2-font-weight: 600; /* Semibold */
+    --h2-line-height: 2.625rem; /* 42px */
+
+    --h3-font-size: 1.5rem; /* 24px */
+    --h3-font-weight: 700; /* Bold */
+    --h3-line-height: 2.25rem; /* 36px */
+
+    --h4-font-size: 1.25rem; /* 20px */
+    --h4-font-weight: 500; /* Medium */
+    --h4-line-height: 1.875rem; /* 30px */
+
+    --h5-font-size: 1.25rem; /* 20px */
+    --h5-font-weight: 600; /* Semibold */
+    --h5-line-height: 1.875rem; /* 30px */
+
+    --h6-font-size: 1.25rem; /* 20px */
+    --h6-font-weight: 700; /* Bold */
+    --h6-line-height: 1.875rem; /* 30px */
+
+    /* Body Styles */
+    --body1-font-size: 1rem; /* 16px */
+    --body1-font-weight: 400; /* Regular */
+    --body1-line-height: 1.5rem; /* 24px */
+
+    --body2-font-size: 1rem; /* 16px */
+    --body2-font-weight: 500; /* Medium */
+    --body2-line-height: 1.5rem; /* 24px */
+
+    --body3-font-size: 1rem; /* 16px */
+    --body3-font-weight: 600; /* Semibold */
+    --body3-line-height: 1.5rem; /* 24px */
+
+    --body4-font-size: 1rem; /* 16px */
+    --body4-font-weight: 700; /* Bold */
+    --body4-line-height: 1.5rem; /* 24px */
+
+    /* Small Body Styles */
+    --small-body1-font-size: 0.875rem; /* 14px */
+    --small-body1-font-weight: 400; /* Regular */
+    --small-body1-line-height: 1.3125rem; /* 21px */
+
+    --small-body2-font-size: 0.875rem; /* 14px */
+    --small-body2-font-weight: 500; /* Medium */
+    --small-body2-line-height: 1.3125rem; /* 21px */
+
+    --small-body3-font-size: 0.875rem; /* 14px */
+    --small-body3-font-weight: 600; /* Semibold */
+    --small-body3-line-height: 1.3125rem; /* 21px */
+
+    /* Input Label Style */
+    --input-label-font-size: 0.75rem; /* 12px */
+    --input-label-font-weight: 400; /* Regular */
+    --input-label-line-height: 1.125rem; /* 18px */
+
+    /* Caption Styles */
+    --caption1-font-size: 0.75rem; /* 12px */
+    --caption1-font-weight: 400; /* Regular */
+    --caption1-line-height: 1.125rem; /* 18px */
+
+    --caption2-font-size: 0.75rem; /* 12px */
+    --caption2-font-weight: 500; /* Medium */
+    --caption2-line-height: 1.125rem; /* 18px */
+
+    --caption3-font-size: 0.75rem; /* 12px */
+    --caption3-font-weight: 700; /* Bold */
+    --caption3-line-height: 1.125rem; /* 18px */
+
+    --caption4-font-size: 0.625rem; /* 10px */
+    --caption4-font-weight: 400; /* Regular */
+    --caption4-line-height: 0.9375rem; /* 15px */
+
+    /* Primary Teal Color */
+    --primary: 185 100% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Primary Yellow Color */
+    --primary-yellow: 55 100% 50%; /* #FCE500 */
+    --primary-yellow-foreground: 240 10% 3.9%;
+
+    /* Primary White Color */
+    --primary-white: 0 0% 100%; /* #FFFFFF */
+    --primary-white-foreground: 240 10% 3.9%;
+
+    /* Primary Black Color */
+    --primary-black: 0 0% 0%; /* #000000 */
+    --primary-black-foreground: 0 0% 100%;
+
+    /* Teal Shades */
+    --teal-100: 187 52% 94%; /* #ccfbff */
+    --teal-200: 186 51% 73%; /* #99f6ff */
+    --teal-300: 185 100% 70%; /* #66f2ff */
+    --teal-400: 185 100% 60%; /* #33eeff  */
+    --teal-500: 185 100% 33%; /* #009aa8 */
+    --teal-545: 184 100% 20%; /* #005E65 */
+    --teal-550: 184 100% 26%;
+    --teal-600: 185 100% 27%; /* #007e8a */
+    --teal-700: 185 100% 20%; /* #005d65 */
+    --teal-800: 185 100% 14%;
+
+    /* Yellow Shades */
+    --yellow-100: 55 100% 95%; /* #fffce6 */
+    --yellow-200: 55 100% 85%; /* #fff7b3 */
+    --yellow-300: 55 100% 75%; /* #fff180 */
+    --yellow-400: 55 100% 65%; /* #ffec4d */
+    --yellow-500: 55 100% 50%; /* #FCE500 */
+    --yellow-600: 55 100% 40%; /* #cbb700 */
+    --yellow-700: 55 100% 30%; /* #988a00 */
+
+    /* Secondary Colors */
+    --teal-tint: 180 100% 94%; /* #E5FCFF */
+    --yellow-tint: 55 100% 60%; /* #FFF505 */
+    --dark-grey: 210 9% 45%; /* #7A8084 */
+    --medium-grey: 210 7% 56%; /* #8ACAD8 */
+    --light-grey: 210 5% 69%; /* #D0E5EC */
+    --extra-light-grey: 210 3% 82%; /* #F3F8FC */
+    --lighter-grey: 210 5% 39%; /* #5F6368 */
+    --main-grey: 180 3% 94%; /* #F0F1F1 */
+
+    /* Accent Colors */
+    --dark-teal: 186 100% 27%; /* #004F5B */
+    --green: 120 53% 47%; /* #7CC400 */
+    --purple: 280 35% 60%; /* #9928BA */
+    --red: 348 100% 55%; /* #DB0561 */
+    --blue: 200 100% 45%; /* #0085CF */
+
+    /* Dark Gray Shade */
+    --dark-grey-600: 213 5% 39%;
+
+    /* Dark Teal Scale */
+    --dark-teal-100: 186 100% 90%;
+    --dark-teal-200: 186 100% 80%;
+    --dark-teal-300: 186 100% 60%;
+    --dark-teal-400: 186 100% 45%;
+    --dark-teal-500: 186 100% 27%; /* #004F5B */
+    --dark-teal-600: 186 100% 22%;
+    --dark-teal-700: 186 100% 17%;
+
+    /* Green Scale */
+    --green-100: 120 53% 95%;
+    --green-150: 82 62% 84%;
+    --green-200: 120 53% 85%;
+    --green-300: 120 53% 75%;
+    --green-400: 120 53% 65%;
+    --green-500: 120 53% 47%; /* #7CC400 */
+    --green-530: 82 100% 38%;
+    --green-550: 82 65% 49%; /* #92CE2B */
+    --green-600: 82 100% 27%;
+    --green-700: 82 100% 24%;
+
+    /* Purple Scale */
+    --purple-100: 280 35% 95%;
+    --purple-200: 280 35% 85%;
+    --purple-300: 280 35% 75%;
+    --purple-400: 280 35% 70%;
+    --purple-500: 280 35% 60%; /* #9928BA */
+    --purple-600: 280 35% 50%;
+    --purple-700: 280 35% 40%;
+
+    /* Red Scale */
+    --red-100: 0 52% 94%;
+    --red-200: 348 100% 85%;
+    --red-300: 0 50% 61%;
+    --red-400: 0 62% 45%;
+    --red-500: 360 70% 36%; /* #DB0561 */
+    --red-600: 348 100% 45%;
+    --red-700: 348 100% 35%;
+
+    /* Blue Scale */
+    --blue-100: 200 100% 95%;
+    --blue-200: 200 100% 85%;
+    --blue-300: 200 100% 75%;
+    --blue-400: 200 100% 65%;
+    --blue-500: 200 100% 45%; /* #0085CF */
+    --blue-600: 200 100% 35%;
+    --blue-700: 200 100% 25%;
+
+    /* Sky Scale */
+    --sky-100: 201, 66%, 85%;
+
+    /* Error Red */
+    --error: 0 100% 45%; /* #D01C1D */
+    --error-foreground: 0 0% 100%;
+
+    /* Warning Orange */
+    --warning: 30 100% 50%; /* #F26F00 */
+    --warning-foreground: 0 0% 100%;
+
+    /* Orange */
+    --orange-100: 33, 86%, 89%; /* #FBE5C8 */
+    --orange-400: 34 65% 49%;
+    --orange-700: 34 100%, 24%; /* #784400 */
+
+    /* Grey Scale */
+    --grey-100: 0 0% 98%;
+    --grey-150: 0 0% 96%;
+    --grey-200: 0 0% 92%;
+    --grey-300: 0 0% 87%;
+    --grey-350: 0 0% 75%;
+    --grey-400: 0 0% 65%;
+    --grey-500: 0 0% 52%;
+    --grey-600: 0 0% 40%;
+    --grey-700: 0 0% 34%;
+    --grey-750: 0 0% 31%;
+    --grey-800: 0 0% 23%;
+    --grey-900: 0 0% 11%;
+    --grey-950: 213 5% 39%;
+
+    --black-0: 180 14% 3%;
+    --black-1: 216 8% 25%;
+    --black-2: 204 8% 12%;
+    --black-3: 0 0% 19%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --destructive-border: 0 51% 73%;
+    --background-purged: 0 52% 94%;
+    --text-purged: 360 70% 36%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+    /* width */
+    --w-2_3: 0.5625rem; /* 9px */
+    --w-31p: 31.33%;
+    --w-47p: 47%;
+    --w-3_2: 0.833125rem; /* 13.33px  */
+    --w-3_5: 0.9375rem; /* 15px */
+    --w-4_3: 1.042rem; /* 16.67px */
+    --w-4_5: 1.09375rem; /* 17.5px */
+    --w-6_1: 1.53125rem; /* 24.5px */
+    --w-21: 5.5625rem; /* 89px */
+    --w-45_1: 11.3568rem; /* 181.709px */
+    --w-55: 13.625rem; /* 218px */
+
+    /* height */
+    --h-7_25: 1.8125rem; /* 29px */
+    --h-1_4: 0.3125rem; /* 5px */
+    --h-2_5: 0.65625rem; /* 10.5px */
+    --h-3_2: 0.833125rem; /* 13.33px  */
+    --h-3_5: 0.9375rem; /* 15px */
+    --h-4_3: 1.042rem; /* 16.67px */
+    --h-4_5: 1.09375rem; /* 17.5px */
+    --h-5_1: 1.3125rem; /* 21px */
+    --h-6_1: 1.53125rem; /* 24.5px */
+    --h-8_2: 2.125rem; /* 34px */
+    --h-17: 4.25rem; /* 68px */
+    --h-45_1: 11.3568rem; /* 181.709px */
+
+    /* Heading Styles */
+    --h1-font-size: 2rem; /* 32px */
+    --h1-font-weight: 600; /* Semibold */
+    --h1-line-height: 3rem; /* 48px */
+
+    --h2-font-size: 1.75rem; /* 28px */
+    --h2-font-weight: 600; /* Semibold */
+    --h2-line-height: 2.625rem; /* 42px */
+
+    --h3-font-size: 1.5rem; /* 24px */
+    --h3-font-weight: 700; /* Bold */
+    --h3-line-height: 2.25rem; /* 36px */
+
+    --h4-font-size: 1.25rem; /* 20px */
+    --h4-font-weight: 500; /* Medium */
+    --h4-line-height: 1.875rem; /* 30px */
+
+    --h5-font-size: 1.25rem; /* 20px */
+    --h5-font-weight: 600; /* Semibold */
+    --h5-line-height: 1.875rem; /* 30px */
+
+    --h6-font-size: 1.25rem; /* 20px */
+    --h6-font-weight: 700; /* Bold */
+    --h6-line-height: 1.875rem; /* 30px */
+
+    /* Body Styles */
+    --body1-font-size: 1rem; /* 16px */
+    --body1-font-weight: 400; /* Regular */
+    --body1-line-height: 1.5rem; /* 24px */
+
+    --body2-font-size: 1rem; /* 16px */
+    --body2-font-weight: 500; /* Medium */
+    --body2-line-height: 1.5rem; /* 24px */
+
+    --body3-font-size: 1rem; /* 16px */
+    --body3-font-weight: 600; /* Semibold */
+    --body3-line-height: 1.5rem; /* 24px */
+
+    --body4-font-size: 1rem; /* 16px */
+    --body4-font-weight: 700; /* Bold */
+    --body4-line-height: 1.5rem; /* 24px */
+
+    /* Small Body Styles */
+    --small-body1-font-size: 0.875rem; /* 14px */
+    --small-body1-font-weight: 400; /* Regular */
+    --small-body1-line-height: 1.3125rem; /* 21px */
+
+    --small-body2-font-size: 0.875rem; /* 14px */
+    --small-body2-font-weight: 500; /* Medium */
+    --small-body2-line-height: 1.3125rem; /* 21px */
+
+    --small-body3-font-size: 0.875rem; /* 14px */
+    --small-body3-font-weight: 600; /* Semibold */
+    --small-body3-line-height: 1.3125rem; /* 21px */
+
+    /* Input Label Style */
+    --input-label-font-size: 0.75rem; /* 12px */
+    --input-label-font-weight: 400; /* Regular */
+    --input-label-line-height: 1.125rem; /* 18px */
+
+    /* Caption Styles */
+    --caption1-font-size: 0.75rem; /* 12px */
+    --caption1-font-weight: 400; /* Regular */
+    --caption1-line-height: 1.125rem; /* 18px */
+
+    --caption2-font-size: 0.75rem; /* 12px */
+    --caption2-font-weight: 500; /* Medium */
+    --caption2-line-height: 1.125rem; /* 18px */
+
+    --caption3-font-size: 0.75rem; /* 12px */
+    --caption3-font-weight: 700; /* Bold */
+    --caption3-line-height: 1.125rem; /* 18px */
+
+    --caption4-font-size: 0.625rem; /* 10px */
+    --caption4-font-weight: 400; /* Regular */
+    --caption4-line-height: 0.9375rem; /* 15px */
+
+    /* Primary Teal Color */
+    --primary: 185 100% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Primary Yellow Color */
+    --primary-yellow: 55 100% 50%; /* #FCE500 */
+    --primary-yellow-foreground: 240 10% 3.9%;
+
+    /* Primary White Color */
+    --primary-white: 0 0% 100%; /* #FFFFFF */
+    --primary-white-foreground: 240 10% 3.9%;
+
+    /* Primary Black Color */
+    --primary-black: 0 0% 0%; /* #000000 */
+    --primary-black-foreground: 0 0% 100%;
+
+    /* Teal Shades */
+    --teal-100: 187 52% 94%;
+    --teal-200: 185 100% 80%; /* #99f6ff */
+    --teal-300: 185 100% 70%; /* #66f2ff */
+    --teal-400: 185 100% 60%; /* #33eeff */
+    --teal-500: 185 100% 33%; /* #009aa8 */
+    --teal-545: 184 100% 20%; /* #005E65 */
+    --teal-550: 184 100% 26%;
+    --teal-600: 185 100% 27%; /* #007e8a */
+    --teal-700: 185 100% 20%; /* #005d65 */
+    --teal-800: 185 100% 14%;
+
+    /* Yellow Shades */
+    --yellow-100: 55 100% 95%; /* #fffce6 */
+    --yellow-200: 55 100% 85%; /* #fff7b3 */
+    --yellow-300: 55 100% 75%; /* #fff180 */
+    --yellow-400: 55 100% 65%; /* #ffec4d */
+    --yellow-500: 55 100% 50%; /* #FCE500 */
+    --yellow-600: 55 100% 40%; /* #cbb700 */
+    --yellow-700: 55 100% 30%; /* #988a00 */
+
+    /* Secondary Colors */
+    --teal-tint: 180 100% 94%; /* #E5FCFF */
+    --yellow-tint: 55 100% 60%; /* #FFF505 */
+    --dark-grey: 210 9% 45%; /* #7A8084 */
+    --medium-grey: 210 7% 56%; /* #8ACAD8 */
+    --light-grey: 210 5% 69%; /* #D0E5EC */
+    --extra-light-grey: 210 3% 82%; /* #F3F8FC */
+    --main-grey: 180 3% 94%; /* #F0F1F1 */
+
+    /* Accent Colors */
+    --dark-teal: 186 100% 27%; /* #004F5B */
+    --green: 120 53% 47%; /* #7CC400 */
+    --purple: 280 35% 60%; /* #9928BA */
+    --red: 348 100% 55%; /* #DB0561 */
+    --blue: 200 100% 45%; /* #0085CF */
+
+    /* Dark Gray Shade */
+    --dark-grey-600: 213 5% 39%;
+
+    /* Dark Teal Scale */
+    --dark-teal-100: 186 100% 90%;
+    --dark-teal-200: 186 100% 80%;
+    --dark-teal-300: 186 100% 60%;
+    --dark-teal-400: 186 100% 45%;
+    --dark-teal-500: 186 100% 27%; /* #004F5B */
+    --dark-teal-600: 186 100% 22%;
+    --dark-teal-700: 186 100% 17%;
+
+    /* Green Scale */
+    --green-100: 120 53% 95%;
+    --green-150: 82 62% 84%;
+    --green-200: 120 53% 85%;
+    --green-300: 120 53% 75%;
+    --green-400: 120 53% 65%;
+    --green-500: 120 53% 47%; /* #7CC400 */
+    --green-530: 82 100% 38%;
+    --green-550: 82 65% 49%; /* #92CE2B */
+    --green-600: 82 100% 27%;
+    --green-700: 82 100% 24%;
+
+    /* Purple Scale */
+    --purple-100: 280 35% 95%;
+    --purple-200: 280 35% 85%;
+    --purple-300: 280 35% 75%;
+    --purple-400: 280 35% 70%;
+    --purple-500: 280 35% 60%; /* #9928BA */
+    --purple-600: 280 35% 50%;
+    --purple-700: 280 35% 40%;
+
+    /* Red Scale */
+    --red-100: 0 52% 94%;
+    --red-200: 348 100% 85%;
+    --red-300: 0 50% 61%;
+    --red-400: 0 62% 45%;
+    --red-500: 360 70% 36%; /* #DB0561 */
+    --red-600: 348 100% 45%;
+    --red-700: 348 100% 35%;
+
+    /* Blue Scale */
+    --blue-100: 200 100% 95%;
+    --blue-200: 200 100% 85%;
+    --blue-300: 200 100% 75%;
+    --blue-400: 200 100% 65%;
+    --blue-500: 200 100% 45%; /* #0085CF */
+    --blue-600: 200 100% 35%;
+    --blue-700: 200 100% 25%;
+
+    /* Error Red */
+    --error: 0 100% 45%; /* #D01C1D */
+    --error-foreground: 0 0% 100%;
+
+    /* Warning Orange */
+    --warning: 30 100% 50%; /* #F26F00 */
+    --warning-foreground: 0 0% 100%;
+
+    /* Orange */
+    --orange-400: 34 65% 49%;
+
+    /* Grey Scale */
+    --grey-100: 0 0% 98%;
+    --grey-150: 0 0% 96%;
+    --grey-200: 0 0% 92%;
+    --grey-300: 0 0% 87%;
+    --grey-350: 0 0% 75%;
+    --grey-400: 0 0% 65%;
+
+    --grey-500: 0 0% 52%;
+    --grey-600: 0 0% 40%;
+    --grey-700: 0 0% 34%;
+    --grey-750: 0 0% 31%;
+    --grey-800: 0 0% 23%;
+    --grey-900: 0 0% 11%;
+    --grey-950: 213 5% 39%;
+
+    --black-0: 180 14% 3%;
+    --black-1: 216 8% 25%;
+    --black-2: 204 8% 12%;
+    --black-3: 0 0% 19%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Heading Styles */
+  .h1 {
+    font-family: var(--font-sans);
+    font-size: var(--h1-font-size);
+    font-weight: var(--h1-font-weight);
+    line-height: var(--h1-line-height);
+  }
+
+  .h2 {
+    font-family: var(--font-sans);
+    font-size: var(--h2-font-size);
+    font-weight: var(--h2-font-weight);
+    line-height: var(--h2-line-height);
+  }
+
+  .h3 {
+    font-family: var(--font-sans);
+    font-size: var(--h3-font-size);
+    font-weight: var(--h3-font-weight);
+    line-height: var(--h3-line-height);
+  }
+
+  .h4 {
+    font-family: var(--font-sans);
+    font-size: var(--h4-font-size);
+    font-weight: var(--h4-font-weight);
+    line-height: var(--h4-line-height);
+  }
+
+  .h5 {
+    font-family: var(--font-sans);
+    font-size: var(--h5-font-size);
+    font-weight: var(--h5-font-weight);
+    line-height: var(--h5-line-height);
+  }
+
+  .h6 {
+    font-family: var(--font-sans);
+    font-size: var(--h6-font-size);
+    font-weight: var(--h6-font-weight);
+    line-height: var(--h6-line-height);
+  }
+
+  .destructive-border {
+    border-color: hsl(var(--destructive-border));
+  }
+
+  .background-purged {
+    background-color: hsl(var(--background-purged));
+  }
+  .text-purged {
+    color: hsl(var(--text-purged));
+  }
+
+  /* Body Styles */
+  .body1 {
+    font-family: var(--font-sans);
+    font-size: var(--body1-font-size);
+    font-weight: var(--body1-font-weight);
+    line-height: var(--body1-line-height);
+  }
+
+  .body2 {
+    font-family: var(--font-sans);
+    font-size: var(--body2-font-size);
+    font-weight: var(--body2-font-weight);
+    line-height: var(--body2-line-height);
+  }
+
+  .body3 {
+    font-family: var(--font-sans);
+    font-size: var(--body3-font-size);
+    font-weight: var(--body3-font-weight);
+    line-height: var(--body3-line-height);
+  }
+
+  .body4 {
+    font-family: var(--font-sans);
+    font-size: var(--body4-font-size);
+    font-weight: var(--body4-font-weight);
+    line-height: var(--body4-line-height);
+  }
+
+  /* Small Body Styles */
+  .small-body1 {
+    font-family: var(--font-sans);
+    font-size: var(--small-body1-font-size);
+    font-weight: var(--small-body1-font-weight);
+    line-height: var(--small-body1-line-height);
+  }
+
+  .small-body2 {
+    font-family: var(--font-sans);
+    font-size: var(--small-body2-font-size);
+    font-weight: var(--small-body2-font-weight);
+    line-height: var(--small-body2-line-height);
+  }
+
+  .small-body3 {
+    font-family: var(--font-sans);
+    font-size: var(--small-body3-font-size);
+    font-weight: var(--small-body3-font-weight);
+    line-height: var(--small-body3-line-height);
+  }
+
+  /* Input Label Style */
+  .input-label {
+    font-family: var(--font-sans);
+    font-size: var(--input-label-font-size);
+    font-weight: var(--input-label-font-weight);
+    line-height: var(--input-label-line-height);
+  }
+
+  /* Caption Styles */
+  .caption1 {
+    font-family: var(--font-sans);
+    font-size: var(--caption1-font-size);
+    font-weight: var(--caption1-font-weight);
+    line-height: var(--caption1-line-height);
+  }
+
+  .caption2 {
+    font-family: var(--font-sans);
+    font-size: var(--caption2-font-size);
+    font-weight: var(--caption2-font-weight);
+    line-height: var(--caption2-line-height);
+  }
+
+  .caption3 {
+    font-family: var(--font-sans);
+    font-size: var(--caption3-font-size);
+    font-weight: var(--caption3-font-weight);
+    line-height: var(--caption3-line-height);
+  }
+
+  .caption4 {
+    font-family: var(--font-sans);
+    font-size: var(--caption4-font-size);
+    font-weight: var(--caption4-font-weight);
+    line-height: var(--caption4-line-height);
+  }
+}
+@media print {
+  .page-break-before {
+    page-break-before: always;
+  }
+}

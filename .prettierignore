@@ -1,0 +1,7 @@
+# ignore all non-code files
+*.md
+*.json
+*.yml
+*.yaml
+*.lock
+*.lockb
